@@ -143,6 +143,8 @@ public class MobileScanner: NSObject, AVCaptureVideoDataOutputSampleBufferDelega
         barcodesString = nil
         scanner = barcodeScannerOptions != nil ? BarcodeScanner.barcodeScanner(options: barcodeScannerOptions!) : BarcodeScanner.barcodeScanner()
         captureSession = AVCaptureSession()
+        captureSession.sessionPreset = .hd1920x1080  // ✅ 改进：提高输入分辨率
+
         textureId = registry?.register(self)
 
         // Open the camera device
@@ -176,6 +178,9 @@ public class MobileScanner: NSObject, AVCaptureVideoDataOutputSampleBufferDelega
             try device.lockForConfiguration()
             if device.isFocusModeSupported(.continuousAutoFocus) {
                 device.focusMode = .continuousAutoFocus
+            }
+            if device.isExposureModeSupported(.continuousAutoExposure) {
+                device.exposureMode = .continuousAutoExposure
             }
             if #available(iOS 15.4, *) , device.isFocusModeSupported(.autoFocus){
                 device.automaticallyAdjustsFaceDrivenAutoFocusEnabled = false
